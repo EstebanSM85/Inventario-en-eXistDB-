@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+           elementFormDefault="qualified">
+    
+    <!-- Elemento raíz: producto -->
+    <xs:element name="producto">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="id" type="xs:string"/>
+                <xs:element name="nombre" type="xs:string"/>
+                <xs:element name="proveedor" type="xs:string"/>
+                <xs:element name="unidades" type="xs:positiveInteger"/>
+                <xs:element name="precio" type="xs:decimal"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+    
+    <!-- Elemento raíz alternativo: inventario (colección de productos) -->
+    <xs:element name="inventario">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element ref="producto" minOccurs="0" maxOccurs="unbounded"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+    
+</xs:schema>
